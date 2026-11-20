@@ -1,25 +1,31 @@
-#day 4 标识符
-# 规则1，内容只能是中文，数字，下划线，英文，不能以数字开头
-# 1_name = "zs"
-# namnamee_! = "zss" 错误代码示范
-name_ = "zas"
-_name = "saz"
-name_1 = "zds"
-
-#规则2，大小写敏感
-Iamgay = "gay"
-iamgay = "0"
-print(Iamgay,iamgay)
-
-#规则3：不能使用关键字
-# class = 1 错误示范
-# def = 1
-Class = 1
-Def = 1
-print(Class,Def)
-money = 1
-name = "张三"
-#规范：易懂，短小，下划线分割，英文字母全小写。不遵守不太高级
-# apersonname
-# a_person_name
-# name
+# day 4 运算符
+# 算术（数学）运算符
+print("1 + 1 = ",1 + 1)
+print("2 - 1 = ",2 - 1)
+print("2 * 1 = ",2 * 1)
+print("2 / 1 = ",2 / 1)
+print("2 // 1 = ",2 // 1)
+print("2 % 1 = ",2 % 1)
+print("2 ** 1 = ",2 ** 1)
+# 赋值运算符
+num = 1 + 2 * 3
+# 复合赋值运算符
+# +=
+print("num = ",num)
+num = 1
+num += 1 # num = num + 1
+print("num = ",num)
+num -= 1 # num = num - 1
+print("num = ",num)
+num *= 4 # num = num * 4
+print("num = ",num)
+num /= 2 # num = num / 2
+print("num = ",num)
+num = 3
+num %= 2
+print ("num %= ",num)
+num **= 2
+print (num)
+num = 9
+num //=2
+print ("num//=:",num)
