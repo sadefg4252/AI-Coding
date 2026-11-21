@@ -1,31 +1,23 @@
-# day 4 运算符
-# 算术（数学）运算符
-print("1 + 1 = ",1 + 1)
-print("2 - 1 = ",2 - 1)
-print("2 * 1 = ",2 * 1)
-print("2 / 1 = ",2 / 1)
-print("2 // 1 = ",2 // 1)
-print("2 % 1 = ",2 % 1)
-print("2 ** 1 = ",2 ** 1)
-# 赋值运算符
-num = 1 + 2 * 3
-# 复合赋值运算符
-# +=
-print("num = ",num)
-num = 1
-num += 1 # num = num + 1
-print("num = ",num)
-num -= 1 # num = num - 1
-print("num = ",num)
-num *= 4 # num = num * 4
-print("num = ",num)
-num /= 2 # num = num / 2
-print("num = ",num)
-num = 3
-num %= 2
-print ("num %= ",num)
-num **= 2
-print (num)
-num = 9
-num //=2
-print ("num//=:",num)
+# DAY 5 字符串的三种定义方法
+# 1. 单引号
+name = '我是gay'
+print(name,type(name))
+# 2. 双引号定义法
+name = "河马"
+print(name,type(name))
+# 3. 三引号定义法
+name = """噶野噶野
+有玫瑰
+"""
+print(name,type(name))
+
+# 在字符串内包含双引号
+
+name = '"黑马"'
+print(name,type(name))
+name = "'你歌'"
+print(name)
+name = '\'黑马\''
+print(name)
+name = "\"黑恶黑\""
+print(name)
