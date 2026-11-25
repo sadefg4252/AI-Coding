@@ -1,11 +1,17 @@
-# day 6 字符串拼接
-print("我是" + 'gay')
+# day 7 字符串格式化
+# 通过占位的形式，完成拼接
+name = '我是嘎鱼'
+message = "jijiba%s" % name
+print(message)
 
-name = 'jijiba'
+# 通过占位的形式，完成数字和字符串的拼接
+class_name = 67
+avg_lingyu = 5556
+message = "进入了%s领域，每个人必须观看%s秒，不然飞猪会一直看着" %(class_name, avg_lingyu)
+print(message)
 
-address = 'gamemge'
-
-tel = 944655545
-# 错误示范：print('我是' + name,'在' + address,'call me at' + tel)
-# 无法将非字符串字面量，字符串变量以外的数据类型简单的用“+”号拼接
-
+s_name = "我是噶野噶野"
+d_number = 2007
+f_number = 6.7
+message = '今天，%s,was born in %d %f'%(s_name,d_number,f_number)
+print(message)
