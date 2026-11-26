@@ -1,11 +1,7 @@
-#day 8 字符串格式化的精度
-price = 19.99
-guy = "%f" %(price)
-print(guy)
-
-num1 = 11
-num2 = 1.266646
-print("if the number has a 5 wide: %5d" % num1)
-print("if the number has a 1 wide: %1d" % num1)
-print("if the number has a 7 wide and specific as 2:%7.2f" % num2)
-print("if the number has no wide limited and specific as 2:%.2f" % num2)
+#day 8 字符串格式化的方法 No.2
+#用f+大括号定位，直接替换，不限制类型，不控制精度
+#f:format
+name = "jijiba"
+set_on = 998
+game_was_rised = 11.33325
+print(f"我是{name}，有{set_on}格调,还拿到了{game_was_rised}个几把")
