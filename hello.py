@@ -1,17 +1,11 @@
-# day 7 字符串格式化
-# 通过占位的形式，完成拼接
-name = '我是嘎鱼'
-message = "jijiba%s" % name
-print(message)
+#day 8 字符串格式化的精度
+price = 19.99
+guy = "%f" %(price)
+print(guy)
 
-# 通过占位的形式，完成数字和字符串的拼接
-class_name = 67
-avg_lingyu = 5556
-message = "进入了%s领域，每个人必须观看%s秒，不然飞猪会一直看着" %(class_name, avg_lingyu)
-print(message)
-
-s_name = "我是噶野噶野"
-d_number = 2007
-f_number = 6.7
-message = '今天，%s,was born in %d %f'%(s_name,d_number,f_number)
-print(message)
+num1 = 11
+num2 = 1.266646
+print("if the number has a 5 wide: %5d" % num1)
+print("if the number has a 1 wide: %1d" % num1)
+print("if the number has a 7 wide and specific as 2:%7.2f" % num2)
+print("if the number has no wide limited and specific as 2:%.2f" % num2)
