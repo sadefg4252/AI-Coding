@@ -45,15 +45,19 @@ function Get-Category([string]$text) {
     return $DefaultFolder
 }
 
-# ========== 下一个 day 编号 ==========
-$maxDay = 0
+# ========== day 编号：基数按写入日期推算，子号按写入时间排序 ==========
+# 锚点：2026-11-27 = day1；仓库里该日期已有归档时，基数取仓库里该日期的最大基数
+$Anchor = Get-Date '2026-11-27'
+$existing = @{}   # 日期 -> @(基数, 子号) 列表
 Get-ChildItem -Path $repo -Recurse -Filter 'day*.py' -File -ErrorAction SilentlyContinue | ForEach-Object {
-    if ($_.Name -match '^day(\d+)') {
-        $n = [int]$Matches[1]
-        if ($n -gt $maxDay) { $maxDay = $n }
+    if ($_.Name -match '^day(\d+)(?:-(\d+))?_(\d{4}-\d{2}-\d{2})_') {
+        $d = $Matches[3]
+        if (-not $existing.ContainsKey($d)) { $existing[$d] = @() }
+        $suf = 0
+        if ($Matches[2]) { $suf = [int]$Matches[2] }
+        $existing[$d] += ,@([int]$Matches[1], $suf)
     }
 }
-$nextDay = $maxDay + 1
 
 # ========== 1) 收件箱里的新文件：分类、改名、移走 ==========
 $moved = @()
@@ -61,14 +65,41 @@ if (Test-Path $Inbox) {
     $files = Get-ChildItem -Path $Inbox -File |
         Where-Object { $_.Name -ne '把今天的文件放这里.txt' } |
         Sort-Object LastWriteTime
-    $dayNo = $nextDay
+    $runBase = @{}    # 本次运行里每个日期已定的基数（同一天共用一个基数）
+    $newCount = @{}   # 日期 -> 基数 -> 本次已命名的新文件数
     foreach ($f in $files) {
         $text = $f.Name
         if ($f.Extension -eq '.py') {
             $text += "`n" + (Get-Content -Path $f.FullName -Raw -Encoding UTF8)
         }
         $cat = Get-Category $text
-        $newName = "day{0:d2}_{1}_{2}" -f $dayNo, (Get-Date -Format 'yyyy-MM-dd'), $f.Name
+        $d = $f.LastWriteTime.ToString('yyyy-MM-dd')
+        # 文件内注释里的 day 编号优先（如 # day 12-1）
+        $base = 0; $labelSuf = -1
+        if ($text -match '(?i)\bday\s*(\d+)(?:\s*[-_]\s*(\d+))?') {
+            $base = [int]$Matches[1]
+            if ($Matches[2]) { $labelSuf = [int]$Matches[2] }
+        }
+        $dayList = if ($existing.ContainsKey($d)) { $existing[$d] } else { @() }
+        if ($runBase.ContainsKey($d)) {
+            $base = $runBase[$d]
+        } elseif ($base -eq 0) {
+            $maxBaseInDay = 0
+            foreach ($e in $dayList) { if ($e[0] -gt $maxBaseInDay) { $maxBaseInDay = $e[0] } }
+            if ($maxBaseInDay -gt 0) { $base = $maxBaseInDay }
+            else { $base = ([datetime]::Parse($d) - $Anchor).Days + 1; if ($base -lt 1) { $base = 1 } }
+        }
+        $runBase[$d] = $base
+        if (-not $newCount.ContainsKey($d)) { $newCount[$d] = @{} }
+        if (-not $newCount[$d].ContainsKey($base)) { $newCount[$d][$base] = 0 }
+        # 子号：仓库里同基数已有几个 + 本次同基数已排几个；注释里写了子号且更大时听注释的
+        $suf = @($dayList | Where-Object { $_[0] -eq $base }).Count + $newCount[$d][$base]
+        if ($labelSuf -ge 0 -and $labelSuf -gt $suf) { $suf = $labelSuf }
+        while ($dayList | Where-Object { $_[0] -eq $base -and $_[1] -eq $suf }) { $suf++ }
+        $newCount[$d][$base]++
+        $dayPart = 'day{0:d2}' -f $base
+        if ($suf -gt 0) { $dayPart += "-$suf" }
+        $newName = "${dayPart}_${d}_" + $f.Name
         $destDir = Join-Path $repo $cat
         $dest = Join-Path $destDir $newName
         $moved += "$cat/$newName"
@@ -77,7 +108,6 @@ if (Test-Path $Inbox) {
             Move-Item -LiteralPath $f.FullName -Destination $dest
         }
         Write-Host "  [分类] $($f.Name)  ->  $cat/$newName"
-        $dayNo++
     }
 }
 
