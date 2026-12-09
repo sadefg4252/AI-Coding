@@ -11,22 +11,22 @@ Set-Location $repo
 
 # ========== 分类规则：对应 B 站黑马 Python 教程（BV1qW4y1a7fU）章节；从上往下先匹配先赢 ==========
 $Rules = @(
-    @{ Keywords = @('PySpark', 'flatMap', 'reduceByKey', 'distinct', 'sortBy'); Folder = '第三阶段-PySpark实战' },
+    @{ Keywords = @('PySpark', 'flatMap', 'reduceByKey', 'distinct', 'sortBy', '数据计算', '数据输出', 'map方法', 'filter方法'); Folder = '第三阶段-PySpark实战' },
     @{ Keywords = @('闭包', '装饰器', '设计模式', '多线程', 'Socket', '正则', '递归'); Folder = '第三阶段-进阶专题' },
-    @{ Keywords = @('面向对象', '类的', 'class', '继承', '封装', '多态', '魔术方法', '构造方法'); Folder = '第二阶段-第01章-面向对象' },
+    @{ Keywords = @('面向对象', '类的', 'class', '继承', '封装', '多态', '魔术方法', '构造方法', '初识对象', '类和对象', '父类', '类型注解', 'Union'); Folder = '第二阶段-第01章-面向对象' },
     @{ Keywords = @('SQL', 'MySQL', '数据库'); Folder = '第二阶段-第02章-SQL与数据库' },
     @{ Keywords = @('疫情地图', '地图'); Folder = '第一阶段-第11章-地图案例' },
     @{ Keywords = @('柱状图', 'GDP'); Folder = '第一阶段-第12章-柱状图案例' },
-    @{ Keywords = @('可视化', '折线图', 'pyecharts'); Folder = '第一阶段-第10章-数据可视化' },
-    @{ Keywords = @('lambda', '匿名函数', '多返回值'); Folder = '第一阶段-第07章-函数进阶' },
-    @{ Keywords = @('异常', '模块', 'pip', '自定义包', '第三方包'); Folder = '第一阶段-第09章-异常与模块' },
-    @{ Keywords = @('open(', 'read(', 'write(', '读取', '写出', '追加', '文件编码'); Folder = '第一阶段-第08章-文件操作' },
-    @{ Keywords = @('列表', '元组', '集合', '字典', '容器', '切片'); Folder = '第一阶段-第06章-数据容器' },
+    @{ Keywords = @('可视化', '折线图', 'pyecharts', 'JSON'); Folder = '第一阶段-第10章-数据可视化' },
+    @{ Keywords = @('lambda', '匿名函数', '多返回值', '多种参数', '作为参数'); Folder = '第一阶段-第07章-函数进阶' },
+    @{ Keywords = @('异常', '模块', 'pip', '自定义包', '第三方包', 'Python包'); Folder = '第一阶段-第09章-异常与模块' },
+    @{ Keywords = @('open(', 'read(', 'write(', '读取', '写出', '追加', '文件编码', '文件操作'); Folder = '第一阶段-第08章-文件操作' },
+    @{ Keywords = @('列表', '元组', '集合', '字典', '容器', '切片', '字符串的定义', '字符串的课后练习', '大小比较'); Folder = '第一阶段-第06章-数据容器' },
     @{ Keywords = @('函数', '参数', '返回值'); Folder = '第一阶段-第05章-函数' },
     @{ Keywords = @('循环', 'while', 'for', 'range', 'break', 'continue', '乘法表'); Folder = '第一阶段-第04章-循环' },
     @{ Keywords = @('判断', '布尔', '比较', 'if', 'elif'); Folder = '第一阶段-第03章-判断语句' },
     @{ Keywords = @('字面量', '注释', '变量', '数据类型', '转换', '标识符', '运算符', '字符串', '格式化', '拼接', '输入', 'input'); Folder = '第一阶段-第02章-变量类型与字符串' },
-    @{ Keywords = @('导学', 'HelloWorld', '第一个程序', '解释器', 'PyCharm', '环境安装'); Folder = '第一阶段-第01章-初识Python' }
+    @{ Keywords = @('导学', 'HelloWorld', '第一个程序', '解释器', 'PyCharm', '环境安装', '初识Python', '编程语言', 'Python程序', '回顾'); Folder = '第一阶段-第01章-初识Python' }
 )
 $DefaultFolder = '学习日常'
 $Inbox = Join-Path $repo '收件箱'
