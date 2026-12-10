@@ -13,15 +13,13 @@ $today = Get-Date -Format 'yyyy-MM-dd'
 
 # 扫仓库（含收件箱）今天已占用的基数、子号和文件名个数
 $usedSuf = @{}
-$usedStem = 0
 Get-ChildItem -Path $repo -Recurse -Filter 'day*.py' -File -ErrorAction SilentlyContinue | ForEach-Object {
-    if ($_.Name -match ('^day(\d+)(?:-(\d+))?_' + [regex]::Escape($today) + '_')) {
+    if ($_.Name -match ('^day(\d+)(?:-(\d+))?' + [regex]::Escape($today) + '(?:_|\.py$)')) {
         $b = [int]$Matches[1]
         if (-not $usedSuf.ContainsKey($b)) { $usedSuf[$b] = @() }
         $s = 0
         if ($Matches[2]) { $s = [int]$Matches[2] }
         $usedSuf[$b] += $s
-        $usedStem++
     }
 }
 
@@ -34,13 +32,9 @@ if ($base -eq 0) { $base = ([datetime]$today - $Anchor).Days + 1; if ($base -lt 
 $suf = 0
 while ($usedSuf[$base] -contains $suf) { $suf++ }
 
-# 文件名主体：和你之前一模一样 —— 新建 Python 源文件.py / (2).py ...
-$stem = '新建 Python 源文件.py'
-if ($usedStem -gt 0) { $stem = '新建 Python 源文件 (' + ($usedStem + 1) + ').py' }
-
 $dayPart = 'day{0:d2}' -f $base
 if ($suf -gt 0) { $dayPart += "-$suf" }
-$name = "${dayPart}_${today}_${stem}"
+$name = "${dayPart}_${today}.py"
 $dest = Join-Path $TargetDir $name
 if (Test-Path -LiteralPath $dest) { Write-Host '已经存在:' $name; exit 1 }
 

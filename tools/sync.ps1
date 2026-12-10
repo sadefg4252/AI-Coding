@@ -50,7 +50,7 @@ function Get-Category([string]$text) {
 $Anchor = Get-Date '2026-11-27'
 $existing = @{}   # 日期 -> @(基数, 子号) 列表
 Get-ChildItem -Path $repo -Recurse -Filter 'day*.py' -File -ErrorAction SilentlyContinue | ForEach-Object {
-    if ($_.Name -match '^day(\d+)(?:-(\d+))?_(\d{4}-\d{2}-\d{2})_') {
+    if ($_.Name -match '^day(\d+)(?:-(\d+))?_(\d{4}-\d{2}-\d{2})(?:_|\.py$)') {
         $d = $Matches[3]
         if (-not $existing.ContainsKey($d)) { $existing[$d] = @() }
         $suf = 0
@@ -75,7 +75,7 @@ if (Test-Path $Inbox) {
         $cat = Get-Category $text
         $d = $f.LastWriteTime.ToString('yyyy-MM-dd')
         # 预设归档名（newfile 工具创建的）：不撞号就保留原名，不再二次改名
-        if ($f.Name -match '^day\d+(?:-\d+)?_\d{4}-\d{2}-\d{2}_' -and
+        if ($f.Name -match '^day\d+(?:-\d+)?_\d{4}-\d{2}-\d{2}(?:_|\.py$)' -and
             -not (Test-Path -LiteralPath (Join-Path (Join-Path $repo $cat) $f.Name))) {
             $newName = $f.Name
         } else {
