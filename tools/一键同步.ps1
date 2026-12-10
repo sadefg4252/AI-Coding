@@ -74,32 +74,38 @@ if (Test-Path $Inbox) {
         }
         $cat = Get-Category $text
         $d = $f.LastWriteTime.ToString('yyyy-MM-dd')
-        # 文件内注释里的 day 编号优先（如 # day 12-1）
-        $base = 0; $labelSuf = -1
-        if ($text -match '(?i)\bday\s*(\d+)(?:\s*[-_]\s*(\d+))?') {
-            $base = [int]$Matches[1]
-            if ($Matches[2]) { $labelSuf = [int]$Matches[2] }
+        # 预设归档名（newfile 工具创建的）：不撞号就保留原名，不再二次改名
+        if ($f.Name -match '^day\d+(?:-\d+)?_\d{4}-\d{2}-\d{2}_' -and
+            -not (Test-Path -LiteralPath (Join-Path (Join-Path $repo $cat) $f.Name))) {
+            $newName = $f.Name
+        } else {
+            # 文件内注释里的 day 编号优先（如 # day 12-1）
+            $base = 0; $labelSuf = -1
+            if ($text -match '(?i)\bday\s*(\d+)(?:\s*[-_]\s*(\d+))?') {
+                $base = [int]$Matches[1]
+                if ($Matches[2]) { $labelSuf = [int]$Matches[2] }
+            }
+            $dayList = if ($existing.ContainsKey($d)) { $existing[$d] } else { @() }
+            if ($runBase.ContainsKey($d)) {
+                $base = $runBase[$d]
+            } elseif ($base -eq 0) {
+                $maxBaseInDay = 0
+                foreach ($e in $dayList) { if ($e[0] -gt $maxBaseInDay) { $maxBaseInDay = $e[0] } }
+                if ($maxBaseInDay -gt 0) { $base = $maxBaseInDay }
+                else { $base = ([datetime]::Parse($d) - $Anchor).Days + 1; if ($base -lt 1) { $base = 1 } }
+            }
+            $runBase[$d] = $base
+            if (-not $newCount.ContainsKey($d)) { $newCount[$d] = @{} }
+            if (-not $newCount[$d].ContainsKey($base)) { $newCount[$d][$base] = 0 }
+            # 子号：仓库里同基数已有几个 + 本次同基数已排几个；注释里写了子号且更大时听注释的
+            $suf = @($dayList | Where-Object { $_[0] -eq $base }).Count + $newCount[$d][$base]
+            if ($labelSuf -ge 0 -and $labelSuf -gt $suf) { $suf = $labelSuf }
+            while ($dayList | Where-Object { $_[0] -eq $base -and $_[1] -eq $suf }) { $suf++ }
+            $newCount[$d][$base]++
+            $dayPart = 'day{0:d2}' -f $base
+            if ($suf -gt 0) { $dayPart += "-$suf" }
+            $newName = "${dayPart}_${d}_" + $f.Name
         }
-        $dayList = if ($existing.ContainsKey($d)) { $existing[$d] } else { @() }
-        if ($runBase.ContainsKey($d)) {
-            $base = $runBase[$d]
-        } elseif ($base -eq 0) {
-            $maxBaseInDay = 0
-            foreach ($e in $dayList) { if ($e[0] -gt $maxBaseInDay) { $maxBaseInDay = $e[0] } }
-            if ($maxBaseInDay -gt 0) { $base = $maxBaseInDay }
-            else { $base = ([datetime]::Parse($d) - $Anchor).Days + 1; if ($base -lt 1) { $base = 1 } }
-        }
-        $runBase[$d] = $base
-        if (-not $newCount.ContainsKey($d)) { $newCount[$d] = @{} }
-        if (-not $newCount[$d].ContainsKey($base)) { $newCount[$d][$base] = 0 }
-        # 子号：仓库里同基数已有几个 + 本次同基数已排几个；注释里写了子号且更大时听注释的
-        $suf = @($dayList | Where-Object { $_[0] -eq $base }).Count + $newCount[$d][$base]
-        if ($labelSuf -ge 0 -and $labelSuf -gt $suf) { $suf = $labelSuf }
-        while ($dayList | Where-Object { $_[0] -eq $base -and $_[1] -eq $suf }) { $suf++ }
-        $newCount[$d][$base]++
-        $dayPart = 'day{0:d2}' -f $base
-        if ($suf -gt 0) { $dayPart += "-$suf" }
-        $newName = "${dayPart}_${d}_" + $f.Name
         $destDir = Join-Path $repo $cat
         $dest = Join-Path $destDir $newName
         $moved += "$cat/$newName"
