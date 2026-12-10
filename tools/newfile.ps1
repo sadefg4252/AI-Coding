@@ -8,7 +8,7 @@ $repo = Split-Path -Parent $PSScriptRoot
 if (-not $TargetDir) { $TargetDir = Join-Path $repo '收件箱' }
 if (-not (Test-Path -LiteralPath $TargetDir)) { Write-Host '目标文件夹不存在:' $TargetDir; exit 1 }
 
-$Anchor = Get-Date '2026-11-27'   # day1 锚点，和一键同步.ps1 保持一致
+$Anchor = Get-Date '2026-11-27'   # day1 锚点，和 sync.ps1 保持一致
 $today = Get-Date -Format 'yyyy-MM-dd'
 
 # 扫仓库（含收件箱）今天已占用的基数、子号和文件名个数
