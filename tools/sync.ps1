@@ -63,7 +63,7 @@ Get-ChildItem -Path $repo -Recurse -Filter 'day*.py' -File -ErrorAction Silently
 $moved = @()
 if (Test-Path $Inbox) {
     $files = Get-ChildItem -Path $Inbox -File |
-        Where-Object { $_.Name -ne '把今天的文件放这里.txt' -and $_.Name -notmatch '(?i)^readme\.md$' } |
+        Where-Object { $_.Extension -eq '.py' } |
         Sort-Object LastWriteTime
     $runBase = @{}    # 本次运行里每个日期已定的基数（同一天共用一个基数）
     $newCount = @{}   # 日期 -> 基数 -> 本次已命名的新文件数

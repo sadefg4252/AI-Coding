@@ -14,7 +14,7 @@ $today = Get-Date -Format 'yyyy-MM-dd'
 # 扫仓库（含收件箱）今天已占用的基数、子号和文件名个数
 $usedSuf = @{}
 Get-ChildItem -Path $repo -Recurse -Filter 'day*.py' -File -ErrorAction SilentlyContinue | ForEach-Object {
-    if ($_.Name -match ('^day(\d+)(?:-(\d+))?' + [regex]::Escape($today) + '(?:_|\.py$)')) {
+    if ($_.Name -match ('^day(\d+)(?:-(\d+))?_' + [regex]::Escape($today) + '(?:_|\.py$)')) {
         $b = [int]$Matches[1]
         if (-not $usedSuf.ContainsKey($b)) { $usedSuf[$b] = @() }
         $s = 0
