@@ -15,7 +15,7 @@ $today = Get-Date -Format 'yyyy-MM-dd'
 $usedSuf = @{}
 $usedStem = 0
 Get-ChildItem -Path $repo -Recurse -Filter 'day*.py' -File -ErrorAction SilentlyContinue | ForEach-Object {
-    if ($_.Name -match ('^day(\d+)(?:-(\d+))?' + [regex]::Escape($today) + '_')) {
+    if ($_.Name -match ('^day(\d+)(?:-(\d+))?_' + [regex]::Escape($today) + '_')) {
         $b = [int]$Matches[1]
         if (-not $usedSuf.ContainsKey($b)) { $usedSuf[$b] = @() }
         $s = 0
