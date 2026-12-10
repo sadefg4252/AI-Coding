@@ -36,7 +36,7 @@ while ($usedSuf[$base] -contains $suf) { $suf++ }
 
 # 文件名主体：和你之前一模一样 —— 新建 Python 源文件.py / (2).py ...
 $stem = '新建 Python 源文件.py'
-if ($usedStem -gt 0) { $stem = '新建 Python 源文件 (' + $usedStem + ').py' }
+if ($usedStem -gt 0) { $stem = '新建 Python 源文件 (' + ($usedStem + 1) + ').py' }
 
 $dayPart = 'day{0:d2}' -f $base
 if ($suf -gt 0) { $dayPart += "-$suf" }
