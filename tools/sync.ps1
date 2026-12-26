@@ -45,9 +45,9 @@ function Get-Category([string]$text) {
     return $DefaultFolder
 }
 
-# ========== day 编号：基数按写入日期推算，子号按写入时间排序 ==========
-# 锚点：2026-11-27 = day1；仓库里该日期已有归档时，基数取仓库里该日期的最大基数
-$Anchor = Get-Date '2026-11-27'
+# ========== day 编号：只计学习日，子号按写入时间排序 ==========
+# 规则（2026-12-26 改）：新学习日的基数 = 仓库里已有最大基数 + 1，没学的日子不占号；
+# 仓库里该日期已有归档时基数听仓库的（旧规则按日历锚点 2026-11-27 = day1 推算，会把没学的日子计进去，已废弃）
 $existing = @{}   # 日期 -> @(基数, 子号) 列表
 Get-ChildItem -Path $repo -Recurse -Filter 'day*.py' -File -ErrorAction SilentlyContinue | ForEach-Object {
     if ($_.Name -match '^day(\d+)(?:-(\d+))?_(\d{4}-\d{2}-\d{2})(?:_|\.py$)') {
@@ -92,7 +92,12 @@ if (Test-Path $Inbox) {
                 $maxBaseInDay = 0
                 foreach ($e in $dayList) { if ($e[0] -gt $maxBaseInDay) { $maxBaseInDay = $e[0] } }
                 if ($maxBaseInDay -gt 0) { $base = $maxBaseInDay }
-                else { $base = ([datetime]::Parse($d) - $Anchor).Days + 1; if ($base -lt 1) { $base = 1 } }
+                else {
+                    # 新学习日：只计学习日——基数 = 全仓库最大基数 + 1，没学的日子不占号
+                    $maxBaseAll = 0
+                    foreach ($k in $existing.Keys) { foreach ($e in $existing[$k]) { if ($e[0] -gt $maxBaseAll) { $maxBaseAll = $e[0] } } }
+                    $base = $maxBaseAll + 1
+                }
             }
             $runBase[$d] = $base
             if (-not $newCount.ContainsKey($d)) { $newCount[$d] = @{} }
